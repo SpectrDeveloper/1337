@@ -1,0 +1,148 @@
+{
+  "game_window": "Path of Exile",
+  "match_threshold": 0.8,
+  "hotkeys": {
+    "start": "f9",
+    "stop": "f10",
+    "pause": "f11"
+  },
+  "ui": {
+    "loop_delay": 1.0,
+    "topmost": true,
+    "minimize_on_start": true,
+    "park": [900, 180]
+  },
+  "elements": {
+    "craft_slot": { "type": "point", "x": 640, "y": 360 },
+    "Chaos Orb": { "type": "template", "path": "templates/chaos orb.png" },
+    "Map": {
+      "type": "template",
+      "path": "templates/map.png",
+      "trim": true,
+      "preprocess": "red",
+      "region": [40, 505, 700, 860]
+    },
+    "Held Map": {
+      "type": "template",
+      "path": "templates/map.png",
+      "trim": true,
+      "crop": [6, 22, 46, 44],
+      "preprocess": "red",
+      "threshold": 0.65
+    },
+    "Map Slot": { "type": "point", "x": 372, "y": 512 },
+    "Inventory": { "type": "template", "path": "templates/stash.png" },
+    "Scroll of Wisdom": { "type": "template", "path": "templates/Scroll of Wisdom.png" },
+    "Orb of Alchemy": { "type": "template", "path": "templates/Orb of Alchemy.png" },
+    "$": {
+      "type": "template",
+      "path": "templates/tab_main.png",
+      "crop": [4, 4, 74, 38],
+      "region": [0, 100, 700, 170]
+    },
+    "map": {
+      "type": "template",
+      "path": "templates/tab_map.png",
+      "crop": [0, 7, 101, 27],
+      "region": [0, 100, 700, 170]
+    },
+    "Tier 16": {
+      "type": "template",
+      "path": "templates/tier 16.png",
+      "crop": [6, 22, 62, 62],
+      "preprocess": "red",
+      "region": [0, 160, 740, 450]
+    },
+    "1": {
+      "type": "template",
+      "path": "templates/refined/subtab1.png",
+      "trim": false,
+      "preprocess": "warm",
+      "region": [150, 440, 600, 500]
+    },
+    "2": {
+      "type": "template",
+      "path": "templates/refined/subtab2.png",
+      "trim": false,
+      "preprocess": "warm",
+      "region": [150, 440, 600, 500]
+    },
+    "3": {
+      "type": "template",
+      "path": "templates/refined/subtab3.png",
+      "trim": false,
+      "preprocess": "warm",
+      "region": [150, 440, 600, 500]
+    },
+    "4": {
+      "type": "template",
+      "path": "templates/refined/subtab4.png",
+      "trim": false,
+      "preprocess": "warm",
+      "region": [150, 440, 600, 500]
+    },
+    "5": {
+      "type": "template",
+      "path": "templates/refined/subtab5.png",
+      "trim": false,
+      "preprocess": "warm",
+      "region": [150, 440, 600, 500]
+    },
+    "6": {
+      "type": "template",
+      "path": "templates/refined/subtab6.png",
+      "trim": false,
+      "preprocess": "warm",
+      "region": [150, 440, 600, 500]
+    }
+  },
+  "items": ["Scroll of Wisdom", "Chaos Orb", "Map", "Orb of Alchemy", "Inventory"],
+  "routines": [
+    {
+      "name": "collect",
+      "steps": [
+        { "collect": true }
+      ]
+    },
+    {
+      "name": "move_map_to_main",
+      "steps": [
+        { "goto": "map" },
+        { "wait": 0.5 },
+        { "goto": "Tier 16" },
+        { "wait": 0.5 },
+        { "goto": "1" },
+        { "wait": 0.5 },
+        { "click": "Map" },
+        { "wait": 0.4 },
+        { "goto": "$" },
+        { "wait": 0.7 },
+        { "click": "Map Slot" },
+        { "wait": 0.6 },
+        { "return_held": { "tab": "map", "item": "Map", "held": "Held Map" } },
+        { "wait": 0.4 }
+      ]
+    },
+    {
+      "name": "visit_tier16_tabs",
+      "steps": [
+        { "goto": "map" },
+        { "wait": 0.5 },
+        { "goto": "Tier 16" },
+        { "wait": 0.5 },
+        { "goto": "1" },
+        { "wait": 0.5 },
+        { "goto": "2" },
+        { "wait": 0.5 },
+        { "goto": "3" },
+        { "wait": 0.5 },
+        { "goto": "4" },
+        { "wait": 0.5 },
+        { "goto": "5" },
+        { "wait": 0.5 },
+        { "goto": "6" },
+        { "wait": 0.5 }
+      ]
+    }
+  ]
+}
